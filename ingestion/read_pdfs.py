@@ -19,7 +19,8 @@ class SFOAirportStatistics:
         fytd_records = []
         with pdfplumber.open(self.pdf_path) as pdf:
             for page_number, page in enumerate(pdf.pages, start=1):
-                tables = page.extract_tables()
+                page_clean = page.dedupe_chars()
+                tables = page_clean.extract_tables()
                 for table_number, table in enumerate(tables, start=1):
                     for row in table:
                         if not row or not row[0]:
@@ -58,13 +59,16 @@ class SFOAirportStatistics:
                 df[col] = pd.to_numeric(
                     df[col]
                     .astype("string")
-                    .str.replace(",", "", regex=False),
+                    .str.replace(",", "", regex=False)
+                    .str.replace(" ", "", regex=False),
                     errors="coerce"
                 )
             df["Change"] = pd.to_numeric(
                 df["Change"]
                 .astype("string")
-                .str.replace("%", "", regex=False),
+                .str.replace("%", "", regex=False)
+                .str.replace(",", "", regex=False)
+                .str.replace(" ", "", regex=False),
                 errors="coerce"
             ) / 100
 
@@ -89,18 +93,29 @@ def validate_metrics(df, expected_metrics):
     }
 
 def validate_numeric(df):
-    invalid_current = df["Current"].isna().sum()
-    invalid_previous = df["Previous"].isna().sum()
-    invalid_change = df["Change"].isna().sum()
+    invalid_current = df[df["Current"].isna()]
+    invalid_previous = df[df["Previous"].isna()]
+    invalid_change = df[df["Change"].isna()]
+
     return {
-        "invalid_current": invalid_current,
-        "invalid_previous": invalid_previous,
-        "invalid_change": invalid_change,
-        "passed": (
-            invalid_current == 0
-            and invalid_previous == 0
-            and invalid_change == 0
-        )
+        "invalid_current": len(invalid_current),
+        "invalid_previous": len(invalid_previous),
+        "invalid_change": len(invalid_change),
+
+        "current_details": invalid_current[
+            ["Metric_Raw", "Source_File", "Report_Date",
+             "Page_Number", "Table_Number"]
+        ],
+
+        "previous_details": invalid_previous[
+            ["Metric_Raw", "Source_File", "Report_Date",
+             "Page_Number", "Table_Number"]
+        ],
+
+        "change_details": invalid_change[
+            ["Metric_Raw", "Source_File", "Report_Date",
+             "Page_Number", "Table_Number"]
+        ]
     }
 
 def extract_all_pdfs(pdf_folder):
