@@ -6,13 +6,15 @@ monthly_df = pd.read_csv("../data/processed/monthly_statistics.csv")
 fytd_df = pd.read_csv("../data/processed/fytd_statistics.csv")
 
 conn = snowflake.connector.connect(
-    user="YOUR_USERNAME",
-    password="YOUR_PASSWORD",
-    account="YOUR_ACCOUNT",
+    user="USERNAME",
+    account="ACCOUNT_NAME",
+    authenticator="SNOWFLAKE_JWT",
+    private_key_file="rsa_key.p8",
+    private_key_file_pwd="YOUR_PRIVATE_KEY_PASSPHRASE",
     warehouse="SNOWFLAKE_LEARNING_WH",
     database="SFO_AIRPORT_DB",
     schema="RAW",
-    role="YOUR_ROLE"
+    role="ACCOUNTADMIN"
 )
 
 try:
