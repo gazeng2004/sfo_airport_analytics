@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: sfo_raw
+    database: SFO_AIRPORT_DB
+    schema: RAW
+
+    tables:
+      - name: MONTHLY_STATISTICS
+
+      - name: FYTD_STATISTICS
