@@ -1,5 +1,5 @@
 SELECT
-    COALESCE(m.metrics, s.METRIC_RAW) AS METRICS,
+    COALESCE(m.metrics, s.METRICS) AS METRICS,
     s.CURRENT_VALUE,
     s.REPORT_DATE,
     s.SOURCE_FILE
@@ -7,4 +7,4 @@ SELECT
 FROM {{ ref('stg_fytd_statistics') }} s
 
 LEFT JOIN {{ ref('metric_mapping') }} m
-    ON TRIM(s.METRIC_RAW) = m.metric_raw
+    ON s.METRICS = m.metric_raw

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_monthly_statistics
+    columns:
+      - name: METRICS
+        tests:
+          - not_null
+      - name: REPORT_DATE
+        tests:
+          - not_null
+      - name: CURRENT_VALUE
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: stg_fytd_statistics
+    columns:
+      - name: METRICS
+        tests:
+          - not_null
+      - name: REPORT_DATE
+        tests:
+          - not_null
+      - name: CURRENT_VALUE
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: mart_monthly_statistics
+    columns:
+      - name: REPORT_MONTH
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_fytd_statistics
+    columns:
+      - name: REPORT_MONTH
+        tests:
+          - unique
+          - not_null
+          

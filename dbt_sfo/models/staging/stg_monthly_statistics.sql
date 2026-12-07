@@ -1,34 +1,15 @@
 WITH source AS (
-    SELECT *
+    SELECT 
+        "Metric_Raw"  AS METRIC_RAW,
+        "Current"     AS "CURRENT",
+        "Report_Date" AS REPORT_DATE,
+        "Source_File" AS SOURCE_FILE
     FROM {{ source('sfo_raw', 'MONTHLY_STATISTICS') }}
 ),
 cleaned AS (
     SELECT
         -- Standardize metric names
-        CASE
-            WHEN UPPER(TRIM(METRIC_RAW)) IN (
-                'TOTAL AIRPORT PASSENGERS',
-                'TOTAL AIRPORT PASSENGERS2'
-            ) THEN 'Total Airport Passengers'
-
-            WHEN UPPER(TRIM(METRIC_RAW)) = 'COMMUTERPASSENGER'
-                THEN 'Commuter Passenger'
-
-            WHEN UPPER(TRIM(METRIC_RAW)) = 'MAINLINEPASSENGER'
-                THEN 'Mainline Passenger'
-
-            ELSE INITCAP(
-                REGEXP_REPLACE(
-                    REGEXP_REPLACE(
-                        TRIM(METRIC_RAW),
-                        '[0-9]+$',
-                        ''
-                    ),
-                    '[[:space:]]+',
-                    ' '
-                )
-            )
-        END AS METRICS,
+        {{ clean_metric_name('Metric_raw') }} AS METRICS,
 
         -- Keep only current values
         TRY_TO_NUMBER(
