@@ -6,9 +6,10 @@ WITH source AS (
         "Source_File" AS SOURCE_FILE
     FROM {{ source('sfo_raw', 'FYTD_STATISTICS') }}
 ),
+
 cleaned AS (
     SELECT
-        {{ clean_metric_name('METRIC_RAW') }} AS METRICS,
+        TRIM(METRIC_RAW) AS METRIC_RAW,
         TRY_TO_NUMBER(
             REPLACE(TO_VARCHAR("CURRENT"), ',', '')
         ) AS CURRENT_VALUE,
@@ -17,9 +18,9 @@ cleaned AS (
         MONTH(TO_DATE(REPORT_DATE)) AS REPORT_MONTH,
         TRIM(SOURCE_FILE) AS SOURCE_FILE
     FROM source
-
 )
+
 SELECT *
 FROM cleaned
-WHERE METRICS IS NOT NULL
+WHERE METRIC_RAW IS NOT NULL
   AND REPORT_DATE IS NOT NULL

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_monthly_statistics
     columns:
-      - name: METRICS
+      - name: METRICS_RAW
         tests:
           - not_null
       - name: REPORT_DATE
@@ -17,7 +17,7 @@ models:
 
   - name: stg_fytd_statistics
     columns:
-      - name: METRICS
+      - name: METRICS_RAW
         tests:
           - not_null
       - name: REPORT_DATE

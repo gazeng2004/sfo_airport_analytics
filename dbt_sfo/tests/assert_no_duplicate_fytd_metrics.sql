@@ -1,7 +1,7 @@
 SELECT
     METRICS,
-    DATE_TRUNC('month', REPORT_DATE) AS report_month,
+    REPORT_DATE,
     COUNT(*) AS row_count
-FROM {{ ref('int_fytd_statistic') }}
+FROM {{ ref('int_fytd_statistics') }}
 GROUP BY 1, 2
 HAVING COUNT(*) > 1
