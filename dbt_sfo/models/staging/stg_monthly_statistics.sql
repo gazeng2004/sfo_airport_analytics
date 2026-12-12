@@ -1,6 +1,7 @@
 WITH source AS (
     SELECT
         "Metric_Raw"  AS METRIC_RAW,
+        "Parent"      AS PARENT,
         "Current"     AS "CURRENT",
         "Report_Date" AS REPORT_DATE,
         "Source_File" AS SOURCE_FILE
@@ -9,7 +10,11 @@ WITH source AS (
 
 cleaned AS (
     SELECT
-        TRIM(METRIC_RAW) AS METRIC_RAW,
+        CASE
+            WHEN NULLIF(TRIM(PARENT), '') IS NOT NULL
+                THEN TRIM(PARENT) || ' - ' || TRIM(METRIC_RAW)
+            ELSE TRIM(METRIC_RAW)
+        END AS METRIC_RAW,
         TRY_TO_NUMBER(
             REPLACE(TO_VARCHAR("CURRENT"), ',', '')
         ) AS CURRENT_VALUE,

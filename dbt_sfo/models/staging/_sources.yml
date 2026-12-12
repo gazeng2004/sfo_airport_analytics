@@ -7,7 +7,7 @@ sources:
 
     tables:
       - name: MONTHLY_STATISTICS
-        identifier: MONTHLY_AIR_TRAFFIC_STATISTICS
+        identifier: MONTHLY_AIR_TRAFFIC_STATISTICS_PARENT
 
       - name: FYTD_STATISTICS
-        identifier: FYTD_AIR_TRAFFIC_STATISTICS
+        identifier: FYTD_AIR_TRAFFIC_STATISTICS_PARENT
