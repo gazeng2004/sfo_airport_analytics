@@ -10,7 +10,6 @@ flowchart LR
     E -->|dbt marts| F[Monthly Star Schema]
     E -->|dbt marts| G[Yearly Star Schema]
 ```
-## Architecture
 1. **Extract:** a Python scraper pulls SFO's published traffic statistics reports.
 2. **Transform to CSV:** raw files are parsed into clean CSVs in `data/processed/`.
 3. **Load:** CSVs are loaded into Snowflake raw tables (`MONTHLY_STATISTICS`, `FYTD_STATISTICS`).
