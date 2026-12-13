@@ -28,7 +28,7 @@ Pull data from years 2026 to 2010.
 | Monthly statistics | Passengers, cargo, aircraft operations by month | Monthly |
 | FYTD statistics | Fiscal year-to-date totals for the same metrics | Monthly |
 
-**Format:** reports are published as [PDF / HTML tables / Excel], with metrics
+**Format:** reports are published as PDF, with metrics
 grouped under parent categories (e.g. a parent like "Passengers" with child
 metrics like "Domestic" and "International").
 
